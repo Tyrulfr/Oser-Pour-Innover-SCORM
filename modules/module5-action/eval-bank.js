@@ -554,7 +554,7 @@ window.EVAL_BANK = (function () {
                 when: "after-t",
                 type: "steps",
                 title: "Frise entendue dans la chorale",
-                lead: "Fatoumata déplie la chaîne des financements. E19 enchaîne : dilutif / non-dilutif et le dérisquage par l’argent.",
+                lead: "La chorale déroule les étapes ; Fatoumata (E15) montre ensuite quels dispositifs correspondent à chaque stade.",
                 steps: [
                     { title: "Anté-création", text: "Valorisation univ. / CNRS, POC'in Lab, prématuration." },
                     { title: "Marches", text: "i-Lab, recrutement, preuves plus solides." },
@@ -580,40 +580,55 @@ window.EVAL_BANK = (function () {
                     feedbackKo: "Le brevet n’exige pas une société ; trop tôt peut coûter des aides."
                 },
                 {
-                    objectif: "Distinguer dilutif et non-dilutif",
-                    bloom: "Analyser",
-                    mecanisme: "Discrimination + feedback",
+                    objectif: "Commencer par un diagnostic",
+                    bloom: "Comprendre",
+                    mecanisme: "Récupération + feedback",
                     dispositif: "QCM",
                     fonction: "Formative",
-                    question: "Un financement non dilutif, c’est…",
+                    question: "Avant de chercher un financement, Fatoumata conseille d’abord…",
                     options: [
-                        { text: "Les fondateurs détiennent toujours autant de parts.", correct: true },
-                        { text: "Les investisseurs prennent des parts au capital.", correct: false },
-                        { text: "La seule façon de financer l’industrialisation.", correct: false }
+                        { text: "De faire un diagnostic du projet avec sa structure de valorisation.", correct: true },
+                        { text: "De créer la société pour être éligible à toutes les aides.", correct: false },
+                        { text: "De solliciter directement des investisseurs privés.", correct: false }
                     ],
-                    feedbackOk: "Subvention, avance remboursable, prêts d’honneur : pas de prise de parts. Le dilutif, si : les fondateurs sont dilués.",
-                    feedbackKo: "Non-dilutif ≠ levée de fonds au capital."
+                    feedbackOk: "Le diagnostic avec la structure de valorisation situe le projet et oriente vers les bons dispositifs.",
+                    feedbackKo: "Fatoumata part du diagnostic, pas de la création d’entreprise ni de la levée de fonds."
                 },
                 {
-                    objectif: "Relier argent et dérisquage",
-                    bloom: "Comprendre",
+                    objectif: "Associer un financement à un stade",
+                    bloom: "Appliquer",
+                    mecanisme: "Application + feedback",
+                    dispositif: "QCM",
+                    fonction: "Formative",
+                    question: "Pour financer une preuve de concept, on se tourne plutôt vers…",
+                    options: [
+                        { text: "L’ANR, la prématuration ou un ERC Proof of Concept.", correct: true },
+                        { text: "Une levée de fonds auprès d’investisseurs.", correct: false },
+                        { text: "Le chiffre d’affaires des premiers clients.", correct: false }
+                    ],
+                    feedbackOk: "Un financement correspond à un stade : la preuve de concept a ses propres dispositifs.",
+                    feedbackKo: "La levée de fonds vient plus tard, après le prototype."
+                },
+                {
+                    objectif: "Ordonner les stades",
+                    bloom: "Analyser",
                     mecanisme: "Élaboration",
                     dispositif: "QCM",
                     fonction: "Formative",
-                    question: "Financer progressivement, selon l’expert, sert à…",
+                    question: "Après le prototype, Fatoumata cite comme leviers…",
                     options: [
-                        { text: "Réduire les risques : minimiser son risque, maximiser la valeur de son engagement.", correct: true },
-                        { text: "Remplacer toute confrontation au terrain.", correct: false },
-                        { text: "Publier plus vite, avant toute protection.", correct: false }
+                        { text: "Des programmes d’accompagnement business, des concours et la levée de fonds.", correct: true },
+                        { text: "Uniquement des financements de recherche fondamentale.", correct: false },
+                        { text: "Aucun : le prototype se finance seul.", correct: false }
                     ],
-                    feedbackOk: "On finance des jalons de dérisquage, pas une publication.",
-                    feedbackKo: "L’argent ne dispense ni du terrain ni de la PI."
+                    feedbackOk: "Chaque stade a ses dispositifs : du diagnostic à la preuve de concept, puis du prototype à la levée de fonds.",
+                    feedbackKo: "Les dispositifs changent avec le stade du projet ; ils ne s’arrêtent pas au prototype."
                 }
             ],
             memory: [
                 { front: "Pourquoi ne pas créer trop tôt ?", back: "Des aides anté-création deviennent inaccessibles." },
-                { front: "Non-dilutif, ça veut dire ?", back: "Les fondateurs gardent autant de parts (subvention, prêt…)." },
-                { front: "Dilutif, ça veut dire ?", back: "Prise de parts : les fondateurs sont dilués." }
+                { front: "Par où commencer ?", back: "Un diagnostic avec sa structure de valorisation." },
+                { front: "Financer une preuve de concept ?", back: "ANR, prématuration, ERC PoC." }
             ]
         },
 
@@ -706,55 +721,55 @@ window.EVAL_BANK = (function () {
             mr: [mr("mr-grain4.html", "1.4 — Le nuage de vocabulaire", "Capsule du Module Ressources, incluse ici en consultation (sans quiz). Invention ≠ innovation : adapter le lexique à qui vous écoute.")],
             quiz: [
                 {
-                    objectif: "Relier changement de contexte et vocabulaire",
-                    bloom: "Comprendre",
+                    objectif: "Casser le mythe du « né entrepreneur »",
+                    bloom: "Analyser",
                     mecanisme: "Discrimination + feedback",
                     dispositif: "QCM",
                     fonction: "Formative",
-                    question: "Un changement de contexte, selon l’experte, amène surtout…",
+                    question: "« Naît-on entrepreneur ? » Pascal répond…",
                     options: [
-                        { text: "Un changement de vocabulaire — et parfois de posture.", correct: true },
-                        { text: "L’obligation de cesser toute publication.", correct: false },
-                        { text: "La disparition de toute PI.", correct: false }
+                        { text: "Non. Il n’y a pas de profil type ; les compétences entrepreneuriales s’apprennent.", correct: true },
+                        { text: "Oui : sans talent inné, inutile d’essayer.", correct: false },
+                        { text: "Oui, mais seulement après une école de commerce.", correct: false }
                     ],
-                    feedbackOk: "On navigue chercheur ⇄ entrepreneurial. Le lexique change (business model, pitch, B2B…).",
-                    feedbackKo: "Adapter les mots n’efface ni la science ni la PI."
+                    feedbackOk: "Jean-Jacques apprenait « la langue de l’entrepreneuriat » comme l’anglais : ça s’apprend.",
+                    feedbackKo: "Pascal écarte le profil inné et les histoires trop lisses."
                 },
                 {
-                    objectif: "Distinguer les trois sens de « valorisation »",
-                    bloom: "Analyser",
+                    objectif: "Voir comment le langage s’ajuste",
+                    bloom: "Comprendre",
                     mecanisme: "Élaboration",
                     dispositif: "QCM",
                     fonction: "Formative",
-                    question: "« Valorisation » peut vouloir dire, dans l’ordre enseigné…",
+                    question: "D’après Pascal, on apprend à adapter son vocabulaire…",
                     options: [
-                        { text: "Publication → propriété intellectuelle → valeur monétaire.", correct: true },
-                        { text: "Uniquement une levée de fonds.", correct: false },
-                        { text: "Uniquement une note dans une revue.", correct: false }
+                        { text: "En pratiquant avec les autres : un essai, un retour, une correction.", correct: true },
+                        { text: "Seul, devant une feuille de papier, en une journée.", correct: false },
+                        { text: "En appliquant un protocole standard identique pour chaque projet.", correct: false }
                     ],
-                    feedbackOk: "Trois sens, trois destinataires. D’où l’écoute de l’interlocuteur.",
-                    feedbackKo: "Le mot n’a pas qu’un usage académique, ni qu’un usage financier."
+                    feedbackOk: "Muriel : ça ne se décide pas seul ni en un jour. Loïc a réécrit son article en parlant de bénéfices.",
+                    feedbackKo: "Chaque projet est unique : c’est un apprentissage par la pratique."
                 },
                 {
-                    objectif: "Adapter le discours à qui écoute",
-                    bloom: "Appliquer",
-                    mecanisme: "Application + feedback",
+                    objectif: "Garder son identité de chercheur",
+                    bloom: "Comprendre",
+                    mecanisme: "Récupération + feedback",
                     dispositif: "QCM",
                     fonction: "Formative",
-                    question: "Le même résultat se raconte différemment selon que l’on parle à…",
+                    question: "Devenir entrepreneur, selon Pascal, c’est…",
                     options: [
-                        { text: "Financeurs, partenaires, industriels, institutions, décideurs ou clients.", correct: true },
-                        { text: "Uniquement à d’autres chercheurs, toujours avec le même lexique.", correct: false },
-                        { text: "Personne : le discours unique suffit.", correct: false }
+                        { text: "Apprendre une langue et une pratique de plus, sans cesser d’être chercheur.", correct: true },
+                        { text: "Renoncer à son identité de chercheur.", correct: false },
+                        { text: "Une démarche que l’on apprend seul.", correct: false }
                     ],
-                    feedbackOk: "Écouter l’interlocuteur fait gagner du temps et de l’énergie.",
-                    feedbackKo: "Un seul jargon scientifique ne passe pas tous les contextes."
+                    feedbackOk: "Muriel : il ne s’agit pas de se changer soi-même. Et personne ne l’apprend seul.",
+                    feedbackKo: "On ne cesse pas d’être chercheur ; et des formations accélèrent cet apprentissage."
                 }
             ],
             memory: [
-                { front: "Changement de contexte ?", back: "Changement de vocabulaire — et de posture." },
-                { front: "Trois sens de « valorisation » ?", back: "Publication → PI → valeur monétaire." },
-                { front: "À qui adapter le discours ?", back: "Financeurs, partenaires, industriels, institutions, décideurs, clients." }
+                { front: "Faut-il naître entrepreneur ?", back: "Non. Les compétences entrepreneuriales s’apprennent." },
+                { front: "Comment adapter son vocabulaire ?", back: "Par la pratique : essai, retour, correction." },
+                { front: "Entreprendre, c’est cesser d’être chercheur ?", back: "Non : une langue et une pratique de plus." }
             ]
         },
 
@@ -781,19 +796,19 @@ window.EVAL_BANK = (function () {
             },
             quiz: [
                 {
-                    objectif: "Casser le mythe du « né entrepreneur »",
-                    bloom: "Analyser",
+                    objectif: "Voir l’innovation comme un apprentissage",
+                    bloom: "Comprendre",
                     mecanisme: "Discrimination + feedback",
                     dispositif: "QCM",
                     fonction: "Formative",
-                    question: "« N’est-on entrepreneur ? » Pascal répond…",
+                    question: "Conduire un projet innovant, pour Pascal, c’est surtout…",
                     options: [
-                        { text: "Non. Il n’y a pas un profil type ; les compétences s’apprennent.", correct: true },
-                        { text: "Oui : sans talent inné, inutile d’essayer.", correct: false },
-                        { text: "Oui, mais seulement après une école de commerce.", correct: false }
+                        { text: "Piloter un apprentissage qui réduit peu à peu les zones d’incertitude.", correct: true },
+                        { text: "Aimer le risque maximal et tout jouer sur un coup de poker.", correct: false },
+                        { text: "Suivre un plan fixé dès le départ, sans jamais pivoter.", correct: false }
                     ],
-                    feedbackOk: "Jean-Jacques apprenait « la langue de l’entrepreneuriat » comme l’anglais : ça s’apprend.",
-                    feedbackKo: "Pascal écarte le profil inné et les histoires trop lisses."
+                    feedbackOk: "On teste, on apprend, on finance par étapes : 100 000 € pour voir, puis davantage une fois la preuve faite.",
+                    feedbackKo: "Pascal écarte l’image du casse-cou : innover n’est pas aimer le risque."
                 },
                 {
                     objectif: "Voir des formes compatibles avec le métier",
@@ -827,7 +842,7 @@ window.EVAL_BANK = (function () {
                 }
             ],
             memory: [
-                { front: "Faut-il naître entrepreneur ?", back: "Non. La posture s’apprend (feedback, mentorat)." },
+                { front: "Innover, c’est aimer le risque ?", back: "Non : c’est réduire l’incertitude pas à pas." },
                 { front: "Doit-on quitter la recherche ?", back: "Non. Enrichir le métier : double casquette, comité scientifique." },
                 { front: "Quoi concilier ?", back: "Liberté académique et protection de la PI ; deux temporalités." }
             ]
