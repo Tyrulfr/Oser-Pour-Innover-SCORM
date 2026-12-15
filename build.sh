@@ -13,7 +13,7 @@ copy_shared() {
   case "$dir" in
     module1-retours|module2-pi|module3-ecosysteme|module4-partenariats|module5-action|module6-synthese)
       if [ -d "$SHARED" ] && [ -d "$ROOT/modules/$dir" ]; then
-        cp "$SHARED/eval.css" "$SHARED/eval.js" "$SHARED/eval-bank.js" "$SHARED/progress.js" "$ROOT/modules/$dir/"
+        cp "$SHARED/eval.css" "$SHARED/eval.js" "$SHARED/eval-bank.js" "$SHARED/progress.js" "$SHARED/evaluation.css" "$SHARED/evaluation.js" "$SHARED/evaluation-bank.js" "$ROOT/modules/$dir/"
       fi
       ;;
   esac

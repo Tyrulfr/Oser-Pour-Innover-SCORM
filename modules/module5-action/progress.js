@@ -24,6 +24,7 @@
             t: raw.t || 0,
             g: raw.g || {}
         };
+        if (raw.ev) state.ev = raw.ev;
         var completed = raw.completed || [];
         var scores = raw.scores || {};
         cfg.pages.forEach(function (id) {
@@ -38,6 +39,11 @@
         var other = migrate(b);
         if (other.th) out.th = other.th;
         out.t = Math.max(out.t || 0, other.t || 0);
+        if (other.ev || out.ev) {
+            var ea = out.ev || {}, eb = other.ev || {};
+            var na = Object.keys(ea.a || {}).length, nb = Object.keys(eb.a || {}).length;
+            out.ev = ((eb.t || 0) > (ea.t || 0) || nb > na) ? eb : ea;
+        }
         cfg.pages.concat(Object.keys(other.g), Object.keys(out.g)).forEach(function (id) {
             if (!id) return;
             var x = out.g[id] || emptyGrain();
@@ -190,7 +196,11 @@
                 score: p.quiz.total ? p.quiz.pct : (g.d ? 100 : 0)
             });
         });
-        if (tot.complete) {
+        if (state.ev && state.ev.d) {
+            ScormAPI.setScore(state.ev.s, 0, 100);
+            ScormAPI.setLessonStatus(state.ev.s >= (state.ev.th || 70) ? 'passed' : 'failed');
+            ScormAPI.setSuccess(state.ev.s >= (state.ev.th || 70) ? 'passed' : 'failed');
+        } else if (tot.complete) {
             ScormAPI.setLessonStatus(tot.score >= 50 ? 'passed' : 'completed');
             ScormAPI.setSuccess(tot.score >= 50 ? 'passed' : 'failed');
         } else {
@@ -318,6 +328,46 @@
         }
         var state = getState();
         grain(state).d = 1;
+        save(state);
+    }
+
+    /* --- tuile Évaluation : state.ev = { a: {id: {s, r}}, s: score, th: seuil, d: terminé, t: horodatage } --- */
+    function markEval(actId, score, response, question, isScored) {
+        var state = getState();
+        var ev = state.ev = state.ev || { a: {} };
+        ev.a = ev.a || {};
+        ev.a[actId] = { s: score, r: response };
+        ev.t = Date.now();
+        if (typeof ScormAPI !== 'undefined' && ScormAPI.recordInteraction) {
+            ScormAPI.recordInteraction({
+                id: 'evaluation_' + actId,
+                type: isScored ? 'performance' : 'other',
+                question: (question || actId).slice(0, 240),
+                response: String(isScored ? Math.round((score || 0) * 100) + '%' : 'choix ' + (Number(response) + 1)).slice(0, 240),
+                result: isScored ? (score >= 0.7 ? 'correct' : 'incorrect') : 'neutral',
+                weighting: isScored ? 1 : 0,
+                objective: 'evaluation'
+            });
+        }
+        save(state);
+    }
+
+    function finishEval(pct, threshold) {
+        var state = getState();
+        var ev = state.ev = state.ev || { a: {} };
+        if (ev.d && ev.s === pct) return;
+        ev.d = 1; ev.s = pct; ev.th = threshold || 70; ev.t = Date.now();
+        save(state);
+    }
+
+    function getEvalAnswers() {
+        var ev = getState().ev;
+        return (ev && ev.a) || {};
+    }
+
+    function resetEval() {
+        var state = getState();
+        state.ev = { a: {}, t: Date.now() };
         save(state);
     }
 
@@ -545,6 +595,10 @@
         markMemory: markMemory,
         markMr: markMr,
         markCompleted: markCompleted,
+        markEval: markEval,
+        finishEval: finishEval,
+        getEvalAnswers: getEvalAnswers,
+        resetEval: resetEval,
         toggleTheme: toggleTheme,
         refreshUI: refreshUI,
         debug: function () {

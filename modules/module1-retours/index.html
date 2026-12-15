@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sommaire Module 1 — Identifier le potentiel d’innovation | L'esprit d'innover</title>
     <script src="SCORM_API.js"></script>
-    <script src="progress.js?v=5"></script>
+    <script src="progress.js?v=6"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -90,6 +90,15 @@ body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 { color: var(--orange); 
                 </div>
                 <div class="card-footer"><a href="pages/grain_t3_besoin_poc.html" class="btn-start">Accéder <i class="fa-solid fa-play"></i></a></div>
             </div>
+            <div class="grain-card border-bordeaux" id="eval-tile">
+                <div class="card-number">ÉVAL</div>
+                <div class="card-body">
+                    <div class="card-icon icon-bordeaux"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <div class="card-title">Évaluation</div>
+                    <div class="card-desc">Valider le module et situer votre projet<br><em>7 activités · environ 10 min · validation à 70 %</em><br><strong id="eval-status" style="color:var(--bordeaux);">À faire</strong></div>
+                </div>
+                <div class="card-footer"><a href="pages/evaluation.html" class="btn-start">Accéder <i class="fa-solid fa-play"></i></a></div>
+            </div>
         </div>
     </div>
     <script>
@@ -97,6 +106,12 @@ body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 { color: var(--orange); 
             suspendKey: "module1_suspend",
             pages: ["grain_t1_pourquoi_oser", "grain_t2_recherche_innovation", "grain_t3_besoin_poc"]
         });
+        (function () {
+            var ev = ProgressApp.getState().ev, el = document.getElementById("eval-status");
+            if (!ev || !el) return;
+            if (ev.d) el.textContent = (ev.s >= (ev.th || 70) ? "Validé — " : "Non validé — ") + ev.s + " %";
+            else if (ev.a && Object.keys(ev.a).length) el.textContent = "En cours";
+        })();
     </script>
 </body>
 </html>

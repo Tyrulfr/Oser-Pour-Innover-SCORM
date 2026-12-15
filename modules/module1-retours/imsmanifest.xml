@@ -31,6 +31,10 @@
       <file href="eval-bank.js"/>
       <file href="eval.js"/>
       <file href="eval.css"/>
+      <file href="evaluation.css"/>
+      <file href="evaluation.js"/>
+      <file href="evaluation-bank.js"/>
+      <file href="pages/evaluation.html"/>
       <file href="pages/grain_t1_pourquoi_oser.html"/>
       <file href="pages/grain_t2_recherche_innovation.html"/>
       <file href="pages/grain_t3_besoin_poc.html"/>
