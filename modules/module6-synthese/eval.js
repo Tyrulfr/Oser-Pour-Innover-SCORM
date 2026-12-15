@@ -112,7 +112,7 @@
             el("div", { className: "eval-head" }, [
                 el("div", {}, [
                     el("p", { className: "eval-kicker", text: kind === "micro" ? "Après le témoin" : "Après les apports" }),
-                    el("h2", { text: kind === "micro" ? "Micro-question" : "Quiz formatif" })
+                    el("h2", { text: kind === "micro" ? "Quiz du témoin" : "Quiz formatif" })
                 ]),
                 attemptLabel
             ]),
@@ -126,16 +126,17 @@
         ]));
     }
 
-    function renderQuiz(host, items) {
+    function renderQuiz(host, items, kind) {
         if (!items || !items.length) return;
+        kind = kind || "formative";
         var index = 0;
         var wrap = el("div");
         host.appendChild(wrap);
 
         function show() {
             wrap.innerHTML = "";
-            items[index]._qid = "q" + index;
-            renderItem(wrap, items[index], "formative", function () {
+            items[index]._qid = (kind === "micro" ? "t" : "q") + index;
+            renderItem(wrap, items[index], kind, function () {
                 if (index < items.length - 1) {
                     var next = el("button", {
                         className: "eval-btn secondary",
@@ -235,12 +236,12 @@
         host.appendChild(el("section", { className: "eval-block", "data-kind": "memory" }, [
             el("div", { className: "eval-head" }, [
                 el("div", {}, [
-                    el("p", { className: "eval-kicker", text: "Synthèse de la formation" }),
+                    el("p", { className: "eval-kicker", text: "Fin de grain" }),
                     el("h2", { text: "Memory cards" })
                 ])
             ]),
             el("div", { className: "eval-body" }, [
-                el("p", { className: "memory-hint", text: "Une carte par module. Cliquez pour retourner : ce sont les points principaux à emporter, pas une évaluation." }),
+                el("p", { className: "memory-hint", text: "Cliquez une carte pour la retourner. Ce sont les messages à emporter, pas une évaluation." }),
                 grid
             ])
         ]));
@@ -260,7 +261,9 @@
         var memory = document.getElementById("eval-memory");
         if (afterT) {
             renderMedia(afterT, mediaWhen(bank.media, "after-t"));
-            if (bank.micro) {
+            if (Array.isArray(bank.micro)) {
+                renderQuiz(afterT, bank.micro, "micro");
+            } else if (bank.micro) {
                 bank.micro._qid = "micro";
                 renderItem(afterT, bank.micro, "micro");
             }

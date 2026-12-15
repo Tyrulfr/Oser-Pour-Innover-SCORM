@@ -30,6 +30,10 @@
       <file href="eval-bank.js"/>
       <file href="eval.js"/>
       <file href="eval.css"/>
+      <file href="evaluation.css"/>
+      <file href="evaluation.js"/>
+      <file href="evaluation-bank.js"/>
+      <file href="pages/evaluation.html"/>
       <file href="pages/grain_t7_accompagnement.html"/>
       <file href="pages/grain_t8_financements.html"/>
     </resource>

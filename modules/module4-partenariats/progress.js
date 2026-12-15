@@ -121,7 +121,8 @@
     function expectedQuizCount() {
         var bank = (global.EVAL_BANK || {})[cfg.grainId] || {};
         var n = 0;
-        if (bank.micro) n += 1;
+        if (Array.isArray(bank.micro)) n += bank.micro.length;
+        else if (bank.micro) n += 1;
         if (bank.quiz && bank.quiz.length) n += bank.quiz.length;
         return n;
     }

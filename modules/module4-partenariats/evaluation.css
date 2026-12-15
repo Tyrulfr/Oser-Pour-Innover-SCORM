@@ -1,0 +1,78 @@
+/* Tuile « Évaluation » — activités de validation et de réflexion */
+.evx-intro { background: var(--bg-card); border-left: 5px solid var(--bordeaux); border-radius: 14px; padding: 1.1rem 1.4rem; color: var(--text-light); box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+.evx-block { margin: 2rem 0 0; background: var(--bg-card); border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 10px 28px rgba(0,0,0,0.06); overflow: hidden; border-left: 5px solid var(--teal); }
+.evx-head { padding: 1.15rem 1.4rem 0.4rem; }
+.evx-kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal); margin: 0 0 0.25rem; }
+.evx-head h2 { margin: 0; font-size: 1.2rem; color: var(--text-main); }
+.evx-consigne { margin: 0.4rem 0 0; color: var(--text-light); }
+.evx-body { padding: 0.8rem 1.4rem; }
+.evx-foot { padding: 0 1.4rem 1.2rem; }
+.evx-help { font-size: 0.85rem; color: var(--text-light); margin: 0.6rem 0 0; }
+.evx-question { font-weight: 700; margin: 0 0 0.8rem; }
+
+.evx-btn { background: var(--blue); color: #fff; border: 0; border-radius: 999px; padding: 10px 24px; font-weight: 800; cursor: pointer; font-size: 0.95rem; }
+.evx-btn:hover:not(:disabled) { background: var(--orange); }
+.evx-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.evx-card, .evx-mcard, .evx-choice { font: inherit; color: var(--text-main); background: var(--bg-page); border: 2px solid rgba(29,50,88,0.18); border-radius: 12px; padding: 0.6rem 0.85rem; cursor: pointer; text-align: left; line-height: 1.35; }
+.evx-card:hover, .evx-mcard:hover, .evx-choice:hover { border-color: var(--orange); }
+.evx-card:focus-visible, .evx-mcard:focus-visible, .evx-choice:focus-visible, .evx-obtn:focus-visible, .evx-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.is-picked { border-color: var(--orange) !important; box-shadow: 0 0 0 3px rgba(240,130,26,0.25); }
+.is-ok { border-color: var(--teal) !important; background: rgba(0,174,104,0.08) !important; }
+.is-ko { border-color: #C0392B !important; background: rgba(192,57,43,0.07) !important; }
+.evx-correction { display: block; font-size: 0.82rem; font-weight: 700; color: #C0392B; margin-top: 0.25rem; }
+button:disabled.evx-card, button:disabled.evx-mcard { cursor: default; opacity: 1; }
+
+/* trier */
+.evx-pool { display: flex; flex-wrap: wrap; gap: 0.6rem; min-height: 3rem; padding: 0.8rem; border: 2px dashed rgba(29,50,88,0.18); border-radius: 14px; margin-bottom: 1rem; }
+.evx-pool:empty::before { content: "Toutes les cartes sont rangées."; color: var(--text-light); font-size: 0.85rem; }
+.evx-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; }
+.evx-zone { border: 2px solid rgba(29,50,88,0.12); border-radius: 14px; padding: 0.7rem; min-height: 120px; cursor: pointer; background: rgba(29,50,88,0.03); }
+.evx-zone.is-over { border-color: var(--orange); background: rgba(240,130,26,0.07); }
+.evx-zone-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.9rem; color: var(--bordeaux); margin-bottom: 0.5rem; }
+body.dark-mode .evx-zone-title { color: var(--orange); }
+.evx-zone-cards { display: flex; flex-direction: column; gap: 0.45rem; }
+
+/* relier */
+.evx-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1rem; }
+.evx-col { display: flex; flex-direction: column; gap: 0.55rem; }
+.evx-mcard { position: relative; padding-right: 2.2rem; }
+.evx-mcard[data-tag]::after { content: attr(data-tag); position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); font-weight: 900; font-size: 0.8rem; color: var(--text-main); }
+.evx-left { font-weight: 800; }
+
+/* ordonner */
+.evx-order { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.evx-oitem { display: flex; align-items: center; gap: 0.6rem; border: 2px solid rgba(29,50,88,0.18); border-radius: 12px; padding: 0.5rem 0.6rem; background: var(--bg-page); cursor: grab; flex-wrap: wrap; }
+.evx-onum { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex: none; }
+.evx-otext { flex: 1; min-width: 10rem; }
+.evx-obtn { border: 0; background: rgba(29,50,88,0.08); color: var(--text-main); width: 2.2rem; height: 2.2rem; border-radius: 50%; cursor: pointer; }
+.evx-obtn:disabled { opacity: 0.3; cursor: default; }
+.evx-oitem .evx-correction { flex-basis: 100%; margin-left: 2.4rem; }
+
+/* réflexif */
+.evx-scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem; }
+.evx-situation { display: flex; flex-direction: column; gap: 0.55rem; }
+.evx-choice { display: flex; align-items: center; gap: 0.6rem; }
+.evx-step { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: rgba(240,130,26,0.15); color: var(--orange); font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none; font-size: 0.8rem; }
+.evx-choice.is-chosen { border-color: var(--orange); background: rgba(240,130,26,0.09); }
+.evx-choice.is-chosen .evx-step { background: var(--orange); color: #fff; }
+.evx-closing { font-size: 0.9rem; font-style: italic; color: var(--text-light); margin: 0.6rem 0 0; }
+
+.evx-feedback { margin-top: 0.9rem; padding: 0.8rem 1rem; border-radius: 12px; font-size: 0.95rem; }
+.evx-feedback.is-ok { background: rgba(0,174,104,0.1); border-left: 4px solid var(--teal); }
+.evx-feedback.is-ko { background: rgba(192,57,43,0.08); border-left: 4px solid #C0392B; }
+.evx-feedback.is-neutral { background: rgba(240,130,26,0.09); border-left: 4px solid var(--orange); }
+
+/* bilan */
+.evx-summary { margin: 2.5rem 0 0; background: var(--bg-card); border-radius: 18px; padding: 1.3rem 1.4rem; border-top: 5px solid var(--bordeaux); box-shadow: 0 10px 28px rgba(0,0,0,0.08); }
+.evx-summary h2 { margin: 0 0 0.6rem; }
+.evx-sum-row { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0.4rem 0; }
+.evx-result { margin: 1rem 0; padding: 0.9rem 1rem; border-radius: 12px; }
+.evx-result.is-ok { background: rgba(0,174,104,0.12); }
+.evx-result.is-ko { background: rgba(192,57,43,0.09); }
+.evx-redo { margin-top: 0.4rem; }
+
+@media (max-width: 640px) {
+    .evx-match { grid-template-columns: 1fr; }
+    .evx-head h2 { font-size: 1.05rem; }
+}
